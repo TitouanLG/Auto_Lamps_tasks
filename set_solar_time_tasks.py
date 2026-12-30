@@ -17,20 +17,19 @@
 #######################
 ## Import externe
 from datetime import datetime, timedelta
+import os
 import time
 import sqlite3
 from suntime import Sun 
-from geopy.geocoders import Nominatim 
 
 #######################
 ## Liste des DEFINE
 weekDays = ("Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche")
+RODEZ_LATITUDE = 44.3506
+RODEZ_LONGITUDE = 2.575
 
 #######################
 ## Fonctions locales
-geolocator = Nominatim(user_agent="geoapiExercises") 
-
-
 #######################
 ## Init
 
@@ -68,9 +67,8 @@ def sql_create_horairesLamp_table(conn, cursor):
         print("Erreur globale sur la Tasks.DB")
         return False
 
-    finally:
-        print("..DB ouverte")
-        return True
+    print("..DB ouverte")
+    return True
 
 def sql_create_joursLamp_table(conn, cursor):
     #creating table joursLamp..
@@ -123,9 +121,7 @@ def sql_create_joursLamp_table(conn, cursor):
 #######################
 ## MAIN SCRIPT
 print("__--  SET_SOLAR_TIME_TASK  --__")
-# Getting current position latitude and longitude
-home_location = geolocator.geocode("Rodez")
-sun_info = Sun(home_location.latitude, home_location.longitude)
+sun_info = Sun(RODEZ_LATITUDE, RODEZ_LONGITUDE)
 
 current_date = datetime.now()
 current_day = current_date.weekday()
@@ -140,7 +136,8 @@ print("Sunrise = " +sun_rise.strftime('%H:%M'))
 print("Sunset  = " +sun_dusk.strftime('%H:%M'))
 
 # Recuperation des horaires et init de la DB
-conn_DB = sqlite3.connect('Tasks.db')
+os.umask(0o007)
+conn_DB = sqlite3.connect('/var/lib/galasun/Link_Tasks')
 cursor_DB = conn_DB.cursor()
 
 # Only for the DB creation :
