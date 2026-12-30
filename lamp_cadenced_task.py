@@ -16,6 +16,7 @@
 ## Import externe
 import RPi.GPIO as GPIO
 from datetime import datetime
+import os
 import time
 import sqlite3
 
@@ -56,7 +57,8 @@ print("Today is a:" +current_day_str)
 print("Last State is:" +str(lamp_last_state))
 
 #Recuperation des horaires et init de la DB
-conn_DB = sqlite3.connect('Tasks.db')
+os.umask(0o007)
+conn_DB = sqlite3.connect('/var/lib/galasun/Link_Tasks')
 cursor_DB = conn_DB.cursor()
 
 try:
