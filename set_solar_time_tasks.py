@@ -20,7 +20,7 @@ from datetime import datetime, timedelta
 import os
 import time
 import sqlite3
-from suntime import Sun 
+from suntime import Sun
 
 #######################
 ## Liste des DEFINE
@@ -158,7 +158,7 @@ print('Today Morning Stop date is :' +str(sun_rise))
 ## Setting hours for sunset
 time_offset = timedelta(hours = 0, minutes = 20)
 sun_dusk = sun_dusk + time_offset
-DB_request = """UPDATE horairesLamp 
+DB_request = """UPDATE horairesLamp
     SET start_h_evening = """ +str(sun_dusk.hour) +""",
         start_m_evening = """ +str(sun_dusk.minute) +"""
     WHERE day = """ +"'" +current_day_str +"'"
