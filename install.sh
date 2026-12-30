@@ -36,7 +36,7 @@ run_as_root() {
 }
 
 run_as_root apt-get update
-run_as_root apt-get install -y python3-venv python3-rpi.gpio cron
+run_as_root apt-get install -y python3-venv cron
 
 if ! getent group www-data >/dev/null 2>&1; then
     echo "Erreur : le groupe www-data est introuvable; vérifiez l'installation du serveur web." >&2

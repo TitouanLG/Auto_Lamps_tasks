@@ -15,6 +15,16 @@ Une nouvelle base reçoit les sept jours, activés matin et soir, et les horaire
 initiaux 06:00-08:00 et 18:00-23:00. L'horaire de fin du matin et celui de début
 du soir sont ensuite actualisés par `set_solar_time_tasks.py`.
 
+`lamp_cadenced_task.py` ne pilote pas les GPIO directement : il écrit l'état
+automatique dans `/var/lib/galasun/Galabase.db`, table `cmd_io`, pour `IO=1`
+(GPIO 22). La commande expire après 120 secondes; elle est renouvelée à chaque
+exécution planifiée. Si un autre producteur écrit aussi sur `IO=1`, la commande
+la plus récente est celle utilisée par le pilote de sorties.
+Les consignes calendaires et la marche forcée sont combinées par un OU logique :
+si le planning demande l'allumage ou si `mailLamp` contient une demande
+`STATUS=1` non expirée, les lampes s'allument. Après expiration ou annulation
+de la marche forcée, le planning continue de s'appliquer.
+
 L'installateur configure cron pour lancer `run.sh` chaque minute et
 `run_setSolarTime.sh` au début de chaque heure. Ce dernier conserve sa sortie
 dans `solar_time.log`. Les deux utilisent automatiquement `.venv`.
