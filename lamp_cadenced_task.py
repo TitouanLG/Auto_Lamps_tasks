@@ -16,6 +16,10 @@
 ## Import externe
 from datetime import datetime
 import os
+<<<<<<< HEAD
+=======
+import time
+>>>>>>> 747d6b5c0daceefa60d0ece1e881e16bf551ce3b
 import sqlite3
 
 #######################
